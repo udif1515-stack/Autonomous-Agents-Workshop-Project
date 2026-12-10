@@ -1,0 +1,47 @@
+# Local/private data directories (synthetic fixtures belong outside these).
+private-videos/
+private-data/
+annotations/
+generated-annotations/
+model-artifacts/
+
+# Real media by default. Clearly labeled synthetic fixtures remain trackable.
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.MP4
+*.MOV
+*.M4V
+*.AVI
+*.MKV
+*.WEBM
+**/events.json
+!**/fixtures/**/events.json
+!**/fixtures/**/*.mp4
+!**/fixtures/**/*.mov
+!**/fixtures/**/*.m4v
+!**/fixtures/**/*.avi
+!**/fixtures/**/*.mkv
+!**/fixtures/**/*.webm
+!**/fixtures/**/*.MP4
+!**/fixtures/**/*.MOV
+!**/fixtures/**/*.M4V
+!**/fixtures/**/*.AVI
+!**/fixtures/**/*.MKV
+!**/fixtures/**/*.WEBM
+
+# Credentials and model artifacts are never fixture exceptions.
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*.json
+*.pt
+*.pth
+*.onnx
+*.weights
+*.safetensors
