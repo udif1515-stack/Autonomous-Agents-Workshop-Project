@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Basketball — Local Annotator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Basketball workshop · Offline workspace</p>
+      <h1>Manual video annotator</h1>
+      <p>A local foundation for reviewing basketball footage and recording human annotations.</p>
+    </header>
+    <section aria-labelledby="workspace-heading">
+      <h2 id="workspace-heading">Workspace</h2>
+      <p id="status" role="status">Waiting for local JavaScript…</p>
+      <noscript><p>JavaScript is disabled. Enable it for the workspace status.</p></noscript>
+      <p>No video or annotations loaded.</p>
+      <p>This first version establishes the offline interface. Video playback, timestamp capture, event editing and JSON export are planned for later issues.</p>
+    </section>
+    <details>
+      <summary>Privacy and scope</summary>
+      <ul>
+        <li>No uploads, network requests, external resources or persistent storage.</li>
+        <li>Keep authorized footage and generated annotations local and out of Git.</li>
+        <li>Use local player identifiers; never commit personal information or credentials.</li>
+        <li>Human labels are not independently verified truth.</li>
+        <li>No models, automated detection or OpenHoopVision code are included.</li>
+      </ul>
+    </details>
+    <footer>Open this page directly from disk. No installation or server required.</footer>
+  </main>
+</body>
+</html>

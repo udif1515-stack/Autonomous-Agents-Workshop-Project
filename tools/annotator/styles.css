@@ -1,0 +1,13 @@
+html { color-scheme: light; font-family: system-ui, sans-serif; background: #f3f5f7; color: #162331; }
+body { margin: 0; }
+main { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; }
+h2 { font-size: 1.25rem; margin-top: 0; }
+p, li { line-height: 1.65; }
+.eyebrow { color: #7b3907; font-weight: 650; }
+section, details { background: white; border: 1px solid #cbd3dc; border-radius: .75rem; padding: 1.5rem; margin-top: 1.5rem; }
+#status { font-weight: 650; }
+#status[data-ready="true"] { color: #1e6335; }
+summary { cursor: pointer; font-weight: 650; padding: .25rem; }
+summary:focus-visible { outline: 3px solid #99500e; outline-offset: 4px; }
+footer { margin: 1.5rem 0; color: #465463; line-height: 1.5; }
