@@ -24,3 +24,9 @@ The page currently shows the local workspace and its privacy rules. A ready stat
 3. Disconnect from the internet and reload: the same page should work. Optionally inspect browser developer tools for failed resource loads or unexpected requests.
 
 No automated project checks or package configuration existed at the start of issue #8. Record the exact browser and checks actually used in the pull request; do not treat this checklist as proof it ran. Real-video and annotation workflows require later implementation and testing.
+
+### Shot event schema
+
+The reusable version 1.0 model and validator are in `tools/annotator/events.js`.
+See [schema and example checks](tools/annotator/SCHEMA.md) for fields, uncertainty rules and usage.
+The UI does not yet edit events; this module is ready for the later annotation workflow.
