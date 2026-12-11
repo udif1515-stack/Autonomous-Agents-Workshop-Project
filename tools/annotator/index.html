@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Basketball — Local Annotator</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -19,8 +19,18 @@
       <h2 id="workspace-heading">Workspace</h2>
       <p id="status" role="status">Waiting for local JavaScript…</p>
       <noscript><p>JavaScript is disabled. Enable it for the workspace status.</p></noscript>
-      <p>No video or annotations loaded.</p>
-      <p>This first version establishes the offline interface. Video playback, timestamp capture, event editing and JSON export are planned for later issues.</p>
+      <label for="video-file">Choose an authorized local video</label>
+      <input id="video-file" type="file" accept="video/*">
+      <p id="video-message" role="status">No video loaded. Nothing is uploaded or saved.</p>
+      <video id="video" preload="metadata" aria-label="Local basketball video"></video>
+      <p>Playback time: <output id="current-time">0.000</output> seconds</p>
+      <fieldset id="capture-controls" disabled>
+        <legend>Capture timestamps from playback (seconds)</legend>
+        <div class="capture-row"><button type="button" data-capture="start">Capture start</button><output id="start-time">Not captured</output></div>
+        <div class="capture-row"><button type="button" data-capture="release">Capture release</button><output id="release-time">Not captured</output></div>
+        <div class="capture-row"><button type="button" data-capture="end">Capture end</button><output id="end-time">Not captured</output></div>
+      </fieldset>
+      <p>Pause or seek using the native video controls, then capture each time. Event editing and JSON export are later work. Human annotations are not independently verified truth.</p>
     </section>
     <details>
       <summary>Privacy and scope</summary>
