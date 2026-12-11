@@ -11,3 +11,11 @@ section, details { background: white; border: 1px solid #cbd3dc; border-radius: 
 summary { cursor: pointer; font-weight: 650; padding: .25rem; }
 summary:focus-visible { outline: 3px solid #99500e; outline-offset: 4px; }
 footer { margin: 1.5rem 0; color: #465463; line-height: 1.5; }
+
+#video-file { display: block; margin: .75rem 0; max-width: 100%; }
+video { display: block; width: 100%; max-height: 28rem; background: #101820; margin: 1rem 0; }
+fieldset { border: 1px solid #cbd3dc; border-radius: .5rem; }
+.capture-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: .75rem 0; }
+button { padding: .6rem .9rem; font: inherit; cursor: pointer; }
+button:disabled, fieldset:disabled button { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #99500e; outline-offset: 3px; }
