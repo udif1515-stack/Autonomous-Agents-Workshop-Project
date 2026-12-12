@@ -5,7 +5,7 @@ Multi-Agent AI system for basketball player tracking, game analysis, and automat
 
 Open `tools/annotator/index.html` directly in a modern browser (for example Chrome, Edge or Firefox). No server, package installation, build step or internet connection is required. Keep all files in `tools/annotator/` together.
 
-The page currently shows the local workspace and its privacy rules. A ready status confirms JavaScript loaded. It now loads local browser-supported video and captures start/release/end timestamps. It also creates, edits and deletes manual shot annotations in memory. Annotation export is a separate follow-up issue. It performs no network requests, uploads or persistent storage.
+The page currently shows the local workspace and its privacy rules. A ready status confirms JavaScript loaded. It now loads local browser-supported video and captures start/release/end timestamps. It also creates, edits and deletes manual shot annotations in memory. Saved annotations can be exported and restored as validated JSON. It performs no network requests, uploads or automatic browser storage.
 
 ### Privacy and development rules
 
@@ -43,12 +43,12 @@ Pause or seek, then use Capture start / release / end. Captures retain the actua
 Replacing a video resets all captures and revokes its old object URL. Cancel the
 confirmation to retain work; selecting the same file again is supported. Captures and
 later unsaved annotations also trigger the browser's standard leave-page warning,
-subject to browser interaction requirements. Reopening the page does not restore work.
+subject to browser interaction requirements. Reopening the page does not automatically restore work; load the same clip with its original ID and restore saved JSON.
 
 Follow-up event editing can use `AnnotatorPlayback.getVideoMetadata()`,
 `getCapturedTimes()`, `setAnnotationsPresent(boolean)` and the
 `annotator:video-change` document event (detail is null during reset/error or local
-video metadata when ready). IDs are session-local random labels, not names or hashes.
+video metadata when ready). IDs default to random local labels; an optional explicit clip ID supports restoring across sessions. Neither is a content hash.
 Never mix annotations between video-change events.
 
 Playback verification: select a supported local MP4, seek and compare each capture
@@ -91,13 +91,48 @@ Player text is rendered with textContent; no user text is interpreted as markup.
 All events, unsaved form changes and video state remain in memory. A confirmed video
 replacement clears the event list/form; cancelling retains them. Unsaved drafts and
 saved events participate in the replacement and leave-page warning through the playback
-dirty hook. Browser unload warnings depend on browser interaction rules. Do not close
-the page if you need these annotations: export/restore is not implemented yet.
+dirty hook. Browser unload warnings depend on browser interaction rules. Export saved events before closing the page if you need to keep them.
 Human annotations are not independently verified truth, and no human review is implied.
 
 `AnnotatorShots.getDocument()` returns a detached schema document snapshot or null
-when no video is ready. This is for inspection and later export, not persistent storage.
+when no video is ready. This is a detached snapshot for inspection/export, not automatic persistent storage.
 The focused `annotations.test.js` browser suite runs after events.js, app.js and
 annotations.js on a fresh local page; call `await runAnnotationTests()`. It replaces
 the workspace with synthetic in-memory media and stubs confirmation choices. Never run
 it with real footage or annotations you need to keep.
+
+### Export and restore JSON
+
+1. Save all draft changes, then choose **Export saved events.json**. The browser is
+   asked to download a UTF-8 schema 1.0 document using a Blob/object URL. No video bytes,
+   filenames, filesystem paths, credentials or hidden browser data are collected.
+   Export includes the local IDs and human labels you supplied: never put secrets or
+   personal information in them. Absolute path/file-URL identifiers are rejected.
+2. Keep the JSON locally, outside Git. The export does not include unsaved form edits.
+3. To resume after reopening, inspect video.id in the saved JSON and enter that exact
+   local clip ID in **Clip ID for the next selection**, then choose the same authorized
+   local video. If left blank, each video selection receives a fresh random ID.
+   Explicit IDs use 1–80 letters, digits, underscores or hyphens. The loaded ID is shown.
+4. Choose **Restore a local annotation JSON document**. Parsing, schema/privacy checks,
+   clip ID and exact numeric duration comparison happen before an explicit replacement
+   confirmation. Confirming replaces all saved events and the draft; cancelling keeps
+   them. Invalid JSON/version/fields/times/IDs or a video mismatch leaves state intact.
+
+IDs and duration are labels/metadata, not cryptographic matching or proof of content:
+a different video with the same ID/duration can pass. Verify the clip locally yourself.
+Changing decoder/transcoding may change duration and prevent restore. No filename/path
+or automatic ID adoption from untrusted JSON is used. For older random-ID exports,
+reuse the exported ID explicitly. Annotation labels still remain manual and pending.
+
+File reading is local. If video selection changes during an asynchronous read, that
+restore is rejected; a later file selection supersedes an earlier read. Download object
+URLs are released after the browser has time to consume them and on page exit.
+Downloads require the browser's usual save handling; this tool does not prove that a
+file was written to disk. Export does not disable the leave-page warning.
+
+`AnnotationFiles.createExportBlob()` builds the same validated Blob used by the
+download button. `restoreText(text)` performs the same parse/validation/match/confirmation
+path used by the file picker. The focused `annotation-files.test.js` browser checks
+run on a fresh local workspace, using synthetic media only; load after the application
+and call `await runAnnotationFileTests()`. They replace workspace data and stub
+confirmation/download activation, and must not be run with work you need to keep.
