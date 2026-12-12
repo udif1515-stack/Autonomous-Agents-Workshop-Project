@@ -9,6 +9,7 @@
   <script src="events.js" defer></script>
   <script src="app.js" defer></script>
   <script src="annotations.js" defer></script>
+  <script src="annotation-files.js" defer></script>
 </head>
 <body>
   <main>
@@ -21,6 +22,9 @@
       <h2 id="workspace-heading">Workspace</h2>
       <p id="status" role="status">Waiting for local JavaScript…</p>
       <noscript><p>JavaScript is disabled. Enable it for the workspace status.</p></noscript>
+      <label for="video-id">Clip ID for the next selection (optional; reuse the original ID when restoring)</label>
+      <input id="video-id" type="text" maxlength="80" autocomplete="off" placeholder="Blank = new random ID">
+      <p>Use a non-sensitive local label, not a filename or path. Loaded clip ID: <output id="video-id-display">No clip selected</output></p>
       <label for="video-file">Choose an authorized local video</label>
       <input id="video-file" type="file" accept="video/*">
       <p id="video-message" role="status">No video loaded. Nothing is uploaded or saved.</p>
@@ -32,7 +36,7 @@
         <div class="capture-row"><button type="button" data-capture="release">Capture release</button><output id="release-time">Not captured</output></div>
         <div class="capture-row"><button type="button" data-capture="end">Capture end</button><output id="end-time">Not captured</output></div>
       </fieldset>
-      <p>Pause or seek using the native video controls, then capture each time. Use the shot form below to save human annotations in memory. JSON export is later work. Human annotations are not independently verified truth.</p>
+      <p>Pause or seek using the native video controls, then capture each time. Use the shot form below to save human annotations in memory. Export saved events below before leaving. Human annotations are not independently verified truth.</p>
     </section>
     <section aria-labelledby="shots-heading">
       <h2 id="shots-heading">Shot annotations</h2>
@@ -62,10 +66,19 @@
       <p id="event-count" role="status">0 shot(s), sorted by release time</p>
       <ol id="event-list" aria-label="Shot annotations"></ol>
     </section>
+    <section aria-labelledby="files-heading">
+      <h2 id="files-heading">Save or restore annotations</h2>
+      <p>Export saved events as events.json. Save draft edits first. To restore after reopening, enter the exported clip ID before selecting the same local video.</p>
+      <p>Restore requires matching clip ID and exact duration, plus your confirmation. These labels do not verify video contents: different videos can share an ID and duration. Keep footage local and verify the clip yourself.</p>
+      <button id="export-events" type="button" disabled>Export saved events.json</button>
+      <label for="restore-events">Restore a local annotation JSON document</label>
+      <input id="restore-events" type="file" accept=".json,application/json" disabled>
+      <p id="file-status" role="status">Load a local video before export or restore.</p>
+    </section>
     <details>
       <summary>Privacy and scope</summary>
       <ul>
-        <li>No uploads, network requests, external resources or persistent storage.</li>
+        <li>No uploads, network requests, remote resources or automatic browser storage.</li>
         <li>Keep authorized footage and generated annotations local and out of Git.</li>
         <li>Use local player identifiers; never commit personal information or credentials.</li>
         <li>Human labels are not independently verified truth.</li>

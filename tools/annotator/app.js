@@ -9,6 +9,9 @@
   const clock = document.getElementById("current-time");
   const outputs = Object.fromEntries(["start", "release", "end"].map(
     key => [key, document.getElementById(key + "-time")]));
+  const clipId = document.getElementById("video-id");
+  const clipIdDisplay = document.getElementById("video-id-display");
+  let selectedId = null;
   let objectUrl = null;
   let metadata = null;
   let ready = false;
@@ -24,6 +27,7 @@
   function releaseVideo() {
     ready = false;
     metadata = null;
+    clipIdDisplay.textContent = "No clip selected";
     controls.disabled = true;
     video.controls = false;
     video.pause();
@@ -43,7 +47,13 @@
     const file = picker.files[0];
     picker.value = ""; // Allow selecting the same file again, including after cancellation.
     if (!file) return;
+    const requestedId = clipId.value.trim();
+    if (requestedId && !/^[A-Za-z0-9_-]{1,80}$/.test(requestedId)) {
+      message.textContent = "Clip ID must use 1–80 letters, digits, underscores or hyphens. Do not use filenames or paths.";
+      return;
+    }
     if (hasWork() && !window.confirm("Replace this video and discard its captured times and annotations?")) return;
+    selectedId = requestedId || crypto.randomUUID();
     releaseVideo();
     resetCaptures();
     annotationsPresent = false;
@@ -67,7 +77,8 @@
       fail("This video has no readable finite duration. Choose another local video.");
       return;
     }
-    metadata = { id: crypto.randomUUID(), duration_seconds: video.duration };
+    metadata = { id: selectedId, duration_seconds: video.duration };
+    clipIdDisplay.textContent = metadata.id;
     ready = true;
     video.controls = true;
     controls.disabled = false;

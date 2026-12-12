@@ -134,9 +134,28 @@
     resetForm();
     render();
   });
-  // Read-only snapshot for inspection and later export. No import/storage in this issue.
+  // Restore is atomic: validate/match/confirm before mutating saved data or the draft.
   globalThis.AnnotatorShots = Object.freeze({
-    getDocument: () => data === null ? null : structuredClone(data)
+    getDocument: () => data === null ? null : structuredClone(data),
+    restoreDocument: candidate => {
+      const result = schema.validateDocument(candidate);
+      if (!result.valid) return { restored: false, errors: result.errors };
+      if (data === null) return { restored: false, errors: ["Load the matching local video first."] };
+      if (candidate.video.id !== data.video.id || candidate.video.duration_seconds !== data.video.duration_seconds) {
+        return { restored: false, errors: ["Video mismatch: clip ID and duration must both match."] };
+      }
+      const replacement = structuredClone(candidate);
+      if (!window.confirm("Replace all saved annotations and any unsaved form changes with this JSON document?")) {
+        return { restored: false, errors: [], cancelled: true };
+      }
+      replacement.events.sort((a, b) => a.release_time - b.release_time ||
+        a.start_time - b.start_time || a.event_id.localeCompare(b.event_id));
+      data = replacement;
+      resetForm();
+      render();
+      syncDirty();
+      return { restored: true, errors: [] };
+    }
   });
   fields.disabled = true;
   render();
