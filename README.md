@@ -3,9 +3,9 @@ Multi-Agent AI system for basketball player tracking, game analysis, and automat
 
 ## Offline manual annotator foundation
 
-Open `tools/annotator/index.html` directly in a modern browser (for example Chrome, Edge or Firefox). No server, package installation, build step or internet connection is required. Keep `index.html`, `styles.css` and `app.js` together.
+Open `tools/annotator/index.html` directly in a modern browser (for example Chrome, Edge or Firefox). No server, package installation, build step or internet connection is required. Keep all files in `tools/annotator/` together.
 
-The page currently shows the local workspace and its privacy rules. A ready status confirms JavaScript loaded. It now loads local browser-supported video and captures start/release/end timestamps. Event editing and annotation export are separate follow-up issues. It performs no network requests, uploads or persistent storage.
+The page currently shows the local workspace and its privacy rules. A ready status confirms JavaScript loaded. It now loads local browser-supported video and captures start/release/end timestamps. It also creates, edits and deletes manual shot annotations in memory. Annotation export is a separate follow-up issue. It performs no network requests, uploads or persistent storage.
 
 ### Privacy and development rules
 
@@ -29,7 +29,7 @@ No automated project checks or package configuration existed at the start of iss
 
 The reusable version 1.0 model and validator are in `tools/annotator/events.js`.
 See [schema and example checks](tools/annotator/SCHEMA.md) for fields, uncertainty rules and usage.
-The UI does not yet edit events; this module is ready for the later annotation workflow.
+The shot form uses this validator before saving every addition or edit.
 
 ### Local video and timestamp capture
 
@@ -72,3 +72,32 @@ Run checks on a fresh page with no real footage or annotations: they replace/res
 workspace. They exercise native decoding, seek and playback; confirmation accept/cancel
 branches use a stub, and the unload guard uses a synthetic event. They do not constitute
 human review or testing of real footage or the operating-system file dialog.
+
+### Manual shot form and event list
+
+After video metadata loads, use the shot form below playback. Capture buttons fill the
+corresponding form timestamp with actual playback seconds; the three fields can also
+be entered directly. Blank/whitespace-only player ID means unknown; outcome defaults to
+unknown. Invalid, missing, negative, out-of-order or beyond-duration times display schema
+errors and leave saved annotations intact. Overlapping shots are allowed.
+
+Add shot saves an event with a random stable ID, manual source and pending verification.
+The list is sorted by release time, then start time and ID. Edit loads saved fields;
+Save edits keeps the same ID and asks before replacing saved values. Delete asks before
+removing the selected event. Starting another edit or clearing a changed form asks
+before discarding the draft. IDs are never renumbered or reused after deletion.
+Player text is rendered with textContent; no user text is interpreted as markup.
+
+All events, unsaved form changes and video state remain in memory. A confirmed video
+replacement clears the event list/form; cancelling retains them. Unsaved drafts and
+saved events participate in the replacement and leave-page warning through the playback
+dirty hook. Browser unload warnings depend on browser interaction rules. Do not close
+the page if you need these annotations: export/restore is not implemented yet.
+Human annotations are not independently verified truth, and no human review is implied.
+
+`AnnotatorShots.getDocument()` returns a detached schema document snapshot or null
+when no video is ready. This is for inspection and later export, not persistent storage.
+The focused `annotations.test.js` browser suite runs after events.js, app.js and
+annotations.js on a fresh local page; call `await runAnnotationTests()`. It replaces
+the workspace with synthetic in-memory media and stubs confirmation choices. Never run
+it with real footage or annotations you need to keep.

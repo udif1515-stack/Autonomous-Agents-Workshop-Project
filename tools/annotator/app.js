@@ -93,6 +93,7 @@
       const key = button.dataset.capture;
       captured[key] = time; // Keep actual seconds; do not round the captured value.
       outputs[key].value = String(time);
+      document.dispatchEvent(new CustomEvent("annotator:time-capture", { detail: { key, time } }));
       updateClock();
     });
   }
