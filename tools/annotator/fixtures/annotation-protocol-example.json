@@ -1,0 +1,120 @@
+{
+  "synthetic": true,
+  "description": "Fictional arithmetic example only: no real footage, system run, human annotation or review has been performed.",
+  "tolerance_seconds": 1,
+  "evaluation_window_seconds": [
+    0,
+    60
+  ],
+  "reference": {
+    "schema_version": "1.0",
+    "video": {
+      "id": "synthetic-protocol-clip",
+      "duration_seconds": 60
+    },
+    "events": [
+      {
+        "event_id": "ref-01",
+        "event_type": "shot",
+        "player_id": "local-player-1",
+        "start_time": 8,
+        "release_time": 10,
+        "end_time": 12,
+        "outcome": "made",
+        "source": "manual",
+        "verification_status": "pending"
+      },
+      {
+        "event_id": "ref-02",
+        "event_type": "shot",
+        "player_id": "local-player-2",
+        "start_time": 18,
+        "release_time": 20,
+        "end_time": 22,
+        "outcome": "missed",
+        "source": "manual",
+        "verification_status": "pending"
+      },
+      {
+        "event_id": "ref-03",
+        "event_type": "shot",
+        "player_id": null,
+        "start_time": 28,
+        "release_time": 30,
+        "end_time": 32,
+        "outcome": "unknown",
+        "source": "manual",
+        "verification_status": "pending"
+      },
+      {
+        "event_id": "ref-04",
+        "event_type": "shot",
+        "player_id": "local-player-3",
+        "start_time": 43,
+        "release_time": 45,
+        "end_time": 47,
+        "outcome": "made",
+        "source": "manual",
+        "verification_status": "pending"
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "event_id": "pred-01",
+      "release_time": 10.4,
+      "player_id": "local-player-1",
+      "outcome": "made"
+    },
+    {
+      "event_id": "pred-02",
+      "release_time": 19.6,
+      "player_id": "local-player-1",
+      "outcome": "unknown"
+    },
+    {
+      "event_id": "pred-03",
+      "release_time": 30.8,
+      "player_id": null,
+      "outcome": "missed"
+    },
+    {
+      "event_id": "pred-04",
+      "release_time": 55,
+      "player_id": null,
+      "outcome": "unknown"
+    }
+  ],
+  "expected": {
+    "pairs": [
+      [
+        "ref-01",
+        "pred-01"
+      ],
+      [
+        "ref-02",
+        "pred-02"
+      ],
+      [
+        "ref-03",
+        "pred-03"
+      ]
+    ],
+    "true_positives": 3,
+    "false_positives": 1,
+    "false_negatives": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "outcome_accuracy_on_known_matched_reference": 0.5,
+    "outcome_prediction_coverage_on_known_matched_reference": 0.5,
+    "outcome_accuracy_when_both_known": 1,
+    "attribution_accuracy_on_known_matched_reference": 0.5,
+    "attribution_prediction_coverage_on_known_matched_reference": 1,
+    "attribution_accuracy_when_both_known": 0.5,
+    "reference_outcome_unknown_rate": 0.25,
+    "reference_player_unknown_rate": 0.25,
+    "prediction_outcome_unknown_rate": 0.5,
+    "prediction_player_unknown_rate": 0.5
+  }
+}

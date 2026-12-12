@@ -148,3 +148,12 @@ The test workspace is disposable and must never contain real footage or work to 
 See [SMOKE-CHECKLIST.md](tools/annotator/SMOKE-CHECKLIST.md) for the separate end-to-end
 manual workflow, malformed-input/video-replacement checks and an honest results template.
 Synthetic checks do not establish real-video testing, disk download or human review.
+
+### First team annotation and baseline protocol
+
+Follow [ANNOTATION-GUIDE.md](tools/annotator/ANNOTATION-GUIDE.md) for an authorized local
+60–90 second clip, shot/release/outcome/identity rules, independent review and a proposed
+one-to-one temporal evaluation protocol. Its [worked example](tools/annotator/fixtures/annotation-protocol-example.json)
+is explicitly fictional; it is not a measured system result or an importable annotation envelope.
+Real footage stays local. Human annotation, review and real-clip demo remain outstanding
+until the team performs and records them.
