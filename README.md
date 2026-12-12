@@ -136,3 +136,15 @@ path used by the file picker. The focused `annotation-files.test.js` browser che
 run on a fresh local workspace, using synthetic media only; load after the application
 and call `await runAnnotationFileTests()`. They replace workspace data and stub
 confirmation/download activation, and must not be run with work you need to keep.
+
+### Offline test page and manual smoke checklist
+
+Open [tools/annotator/tests.html](tools/annotator/tests.html) directly from disk and click
+**Run offline synthetic checks**. It loads the real local application modules and existing
+suites, plus clearly labeled valid/invalid fixtures, with no dependencies, server or network.
+Results distinguish PASS, FAIL and NOT RUN; reload for a clean rerun and keep the tab visible.
+The test workspace is disposable and must never contain real footage or work to preserve.
+
+See [SMOKE-CHECKLIST.md](tools/annotator/SMOKE-CHECKLIST.md) for the separate end-to-end
+manual workflow, malformed-input/video-replacement checks and an honest results template.
+Synthetic checks do not establish real-video testing, disk download or human review.

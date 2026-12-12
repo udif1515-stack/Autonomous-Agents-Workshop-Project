@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Offline Annotator Checks — Synthetic Only</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tests.css">
+  <script src="events.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="annotations.js" defer></script>
+  <script src="annotation-files.js" defer></script>
+  <script src="fixtures/synthetic-documents.js" defer></script>
+  <script src="fixtures.test.js" defer></script>
+  <script src="events.test.js" defer></script>
+  <script src="playback.test.js" defer></script>
+  <script src="annotations.test.js" defer></script>
+  <script src="annotation-files.test.js" defer></script>
+  <script src="tests.js" defer></script>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="test-heading">
+      <h1 id="test-heading">Offline checks — synthetic workspace</h1>
+      <p>This dedicated page resets its own workspace using fictional data and generated media. Never load real footage or work you need to keep here.</p>
+      <p>No installation, server or network is needed. Close other work in this test page and reload for every clean rerun. Keep the page visible while recording synthetic frames.</p>
+      <button id="run-tests" type="button">Run offline synthetic checks</button>
+      <p id="test-summary" role="status">NOT RUN — click the button to begin.</p>
+      <ol id="test-results" aria-live="polite"></ol>
+      <details><summary>Inspect actual suite details</summary><pre id="test-details"></pre></details>
+      <details><summary>Inspect synthetic valid / invalid fixtures</summary><pre id="fixture-preview"></pre></details>
+      <p>Confirmation choices and download activation use test spies/stubs. Native media decoding, seek and playback use real browser APIs. No OS file-save, human review or real-video test is implied.</p>
+      <p>See <a href="SMOKE-CHECKLIST.md">the manual smoke checklist</a> for the separate workflow and a results template. Use <a href="index.html">the annotator</a> for actual local work.</p>
+    </section>
+    <header>
+      <p class="eyebrow">Basketball workshop · Offline workspace</p>
+      <h1>Manual video annotator</h1>
+      <p>A local foundation for reviewing basketball footage and recording human annotations.</p>
+    </header>
+    <section aria-labelledby="workspace-heading">
+      <h2 id="workspace-heading">Workspace</h2>
+      <p id="status" role="status">Waiting for local JavaScript…</p>
+      <noscript><p>JavaScript is disabled. Enable it for the workspace status.</p></noscript>
+      <label for="video-id">Clip ID for the next selection (optional; reuse the original ID when restoring)</label>
+      <input id="video-id" type="text" maxlength="80" autocomplete="off" placeholder="Blank = new random ID">
+      <p>Use a non-sensitive local label, not a filename or path. Loaded clip ID: <output id="video-id-display">No clip selected</output></p>
+      <label for="video-file">Choose an authorized local video</label>
+      <input id="video-file" type="file" accept="video/*">
+      <p id="video-message" role="status">No video loaded. Nothing is uploaded or saved.</p>
+      <video id="video" preload="metadata" aria-label="Local basketball video"></video>
+      <p>Playback time: <output id="current-time">0.000</output> seconds</p>
+      <fieldset id="capture-controls" disabled>
+        <legend>Capture timestamps from playback (seconds)</legend>
+        <div class="capture-row"><button type="button" data-capture="start">Capture start</button><output id="start-time">Not captured</output></div>
+        <div class="capture-row"><button type="button" data-capture="release">Capture release</button><output id="release-time">Not captured</output></div>
+        <div class="capture-row"><button type="button" data-capture="end">Capture end</button><output id="end-time">Not captured</output></div>
+      </fieldset>
+      <p>Pause or seek using the native video controls, then capture each time. Use the shot form below to save human annotations in memory. Export saved events below before leaving. Human annotations are not independently verified truth.</p>
+    </section>
+    <section aria-labelledby="shots-heading">
+      <h2 id="shots-heading">Shot annotations</h2>
+      <p>Blank player ID means unknown. Use local identifiers only. Labels are human annotations, not independently verified truth.</p>
+      <form id="shot-form" novalidate>
+        <fieldset id="shot-fields" disabled>
+          <legend id="shot-mode">New shot</legend>
+          <label for="player-id">Local player ID (blank = unknown)</label>
+          <input id="player-id" type="text" autocomplete="off">
+          <label for="shot-outcome">Outcome</label>
+          <select id="shot-outcome">
+            <option value="unknown">Unknown</option>
+            <option value="made">Made</option>
+            <option value="missed">Missed</option>
+          </select>
+          <p>Capture from playback above, or enter seconds directly. Start ≤ release ≤ end ≤ video duration.</p>
+          <div class="shot-times">
+            <label for="shot-start">Start (s)<input id="shot-start" type="number" min="0" step="any"></label>
+            <label for="shot-release">Release (s)<input id="shot-release" type="number" min="0" step="any"></label>
+            <label for="shot-end">End (s)<input id="shot-end" type="number" min="0" step="any"></label>
+          </div>
+          <button id="save-shot" type="submit">Add shot</button>
+          <button id="cancel-shot" type="button">Cancel / clear form</button>
+        </fieldset>
+      </form>
+      <ul id="shot-errors" role="alert" aria-label="Shot validation errors"></ul>
+      <p id="event-count" role="status">0 shot(s), sorted by release time</p>
+      <ol id="event-list" aria-label="Shot annotations"></ol>
+    </section>
+    <section aria-labelledby="files-heading">
+      <h2 id="files-heading">Save or restore annotations</h2>
+      <p>Export saved events as events.json. Save draft edits first. To restore after reopening, enter the exported clip ID before selecting the same local video.</p>
+      <p>Restore requires matching clip ID and exact duration, plus your confirmation. These labels do not verify video contents: different videos can share an ID and duration. Keep footage local and verify the clip yourself.</p>
+      <button id="export-events" type="button" disabled>Export saved events.json</button>
+      <label for="restore-events">Restore a local annotation JSON document</label>
+      <input id="restore-events" type="file" accept=".json,application/json" disabled>
+      <p id="file-status" role="status">Load a local video before export or restore.</p>
+    </section>
+    <details>
+      <summary>Privacy and scope</summary>
+      <ul>
+        <li>No uploads, network requests, remote resources or automatic browser storage.</li>
+        <li>Keep authorized footage and generated annotations local and out of Git.</li>
+        <li>Use local player identifiers; never commit personal information or credentials.</li>
+        <li>Human labels are not independently verified truth.</li>
+        <li>No models, automated detection or OpenHoopVision code are included.</li>
+      </ul>
+    </details>
+    <footer>Open this page directly from disk. No installation or server required.</footer>
+  </main>
+</body>
+</html>
