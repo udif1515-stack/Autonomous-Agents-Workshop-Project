@@ -6,7 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Basketball — Local Annotator</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="events.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="annotations.js" defer></script>
 </head>
 <body>
   <main>
@@ -30,7 +32,35 @@
         <div class="capture-row"><button type="button" data-capture="release">Capture release</button><output id="release-time">Not captured</output></div>
         <div class="capture-row"><button type="button" data-capture="end">Capture end</button><output id="end-time">Not captured</output></div>
       </fieldset>
-      <p>Pause or seek using the native video controls, then capture each time. Event editing and JSON export are later work. Human annotations are not independently verified truth.</p>
+      <p>Pause or seek using the native video controls, then capture each time. Use the shot form below to save human annotations in memory. JSON export is later work. Human annotations are not independently verified truth.</p>
+    </section>
+    <section aria-labelledby="shots-heading">
+      <h2 id="shots-heading">Shot annotations</h2>
+      <p>Blank player ID means unknown. Use local identifiers only. Labels are human annotations, not independently verified truth.</p>
+      <form id="shot-form" novalidate>
+        <fieldset id="shot-fields" disabled>
+          <legend id="shot-mode">New shot</legend>
+          <label for="player-id">Local player ID (blank = unknown)</label>
+          <input id="player-id" type="text" autocomplete="off">
+          <label for="shot-outcome">Outcome</label>
+          <select id="shot-outcome">
+            <option value="unknown">Unknown</option>
+            <option value="made">Made</option>
+            <option value="missed">Missed</option>
+          </select>
+          <p>Capture from playback above, or enter seconds directly. Start ≤ release ≤ end ≤ video duration.</p>
+          <div class="shot-times">
+            <label for="shot-start">Start (s)<input id="shot-start" type="number" min="0" step="any"></label>
+            <label for="shot-release">Release (s)<input id="shot-release" type="number" min="0" step="any"></label>
+            <label for="shot-end">End (s)<input id="shot-end" type="number" min="0" step="any"></label>
+          </div>
+          <button id="save-shot" type="submit">Add shot</button>
+          <button id="cancel-shot" type="button">Cancel / clear form</button>
+        </fieldset>
+      </form>
+      <ul id="shot-errors" role="alert" aria-label="Shot validation errors"></ul>
+      <p id="event-count" role="status">0 shot(s), sorted by release time</p>
+      <ol id="event-list" aria-label="Shot annotations"></ol>
     </section>
     <details>
       <summary>Privacy and scope</summary>
