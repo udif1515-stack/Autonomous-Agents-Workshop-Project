@@ -1,0 +1,66 @@
+{
+  "contract_version": "1.0",
+  "reference_version": "synthetic-example-v1",
+  "reference": {
+    "schema_version": "1.0",
+    "video": {
+      "id": "synthetic-game",
+      "duration_seconds": 120
+    },
+    "events": [
+      {
+        "event_id": "ref-1",
+        "event_type": "shot",
+        "player_id": "local-1",
+        "start_time": 41,
+        "release_time": 42,
+        "end_time": 44,
+        "outcome": "made",
+        "source": "manual",
+        "verification_status": "pending"
+      }
+    ]
+  },
+  "window": [
+    40,
+    60
+  ],
+  "exclusions": [
+    {
+      "interval": [
+        50,
+        51
+      ],
+      "reason": "fictional occlusion"
+    }
+  ],
+  "tolerance_seconds": 1,
+  "roster": [
+    "local-1"
+  ],
+  "predictions": {
+    "video_id": "synthetic-game",
+    "timeline": "clip-relative",
+    "offset_seconds": 35,
+    "duration_seconds": 30,
+    "producer": "synthetic-fixture",
+    "run_version": "example-v1",
+    "player_map": {
+      "track-a": "local-1"
+    },
+    "events": [
+      {
+        "event_id": "pred-1",
+        "release_time": 7.25,
+        "player_id": "track-a",
+        "outcome": "made"
+      },
+      {
+        "event_id": "pred-2",
+        "release_time": 15,
+        "player_id": null,
+        "outcome": "unknown"
+      }
+    ]
+  }
+}
