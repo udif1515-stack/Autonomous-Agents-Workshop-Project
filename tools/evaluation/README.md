@@ -4,7 +4,7 @@ Use one JSON bundle per source video and frozen evaluation window. From the repo
 `node tools/evaluation/contract.cjs INPUT.json`. Exit 0 means the bundle is structurally
 valid. A parse, read or validation error exits 1 and invalidates the whole run, even if
 the offending event falls outside the scoring window. Validation reads the file locally.
-Matching and metrics belong to the subsequent evaluator.
+Use the evaluator below to apply the frozen scoring rules to a validated bundle.
 
 The [complete fictional input](fixtures/synthetic-clip.json) shows all required fields.
 The [invalid example](fixtures/synthetic-invalid-video.json) pairs different source video IDs.
@@ -45,3 +45,33 @@ to local-1. The second release becomes 50 and falls at the included start of the
 See the [annotation protocol](../annotator/ANNOTATION-GUIDE.md) for review and scoring rules.
 Keep real bundles in ignored local annotation directories. Only fictional examples belong
 under fixtures. Run the synthetic contract checks with `node --test tools/evaluation/contract.test.cjs`.
+
+## Run the evaluator
+
+From the repository root with Node.js, run:
+
+```sh
+node tools/evaluation/evaluate.cjs tools/evaluation/fixtures/synthetic-clip.json
+node --test tools/evaluation/evaluate.test.cjs
+```
+
+The CLI prints one JSON report on standard output. An invalid input exits 1 and
+prints a diagnostic on standard error. With the fictional clip above, pred-1
+matches ref-1 with signed timing error +0.25 seconds (prediction minus reference).
+The mask removes pred-2. TP/FP/FN are 1/0/0. Precision, recall, F1, known-reference
+outcome accuracy and attribution accuracy are all 1 for this fictional input.
+
+Version 1.0 maximizes the number of pairs within the inclusive tolerance, then
+minimizes total absolute timing error. It chooses the lexicographically smallest
+sorted sequence of ID pairs among ties (case-sensitive JavaScript string order).
+Times use the decimal representation of parsed JSON numbers. A time-ordered
+dynamic program computes attainable count and cost. Trying ID pairs in order and
+checking the remaining optimum resolves ties even when the winning pairs cross
+in time. These repeated checks are intended for short evaluation windows.
+
+Each rate includes its raw numerator and denominator. JSON null denotes N/A.
+F1 uses twice TP over the total eligible reference and prediction count and is
+N/A if either side is empty. Unknown rates include unmatched eligible events.
+Label accuracy and coverage use known matched references. Conditional accuracy
+uses pairs where both labels are known. The report includes local event IDs;
+keep reports derived from real inputs in the ignored local annotations directory.
