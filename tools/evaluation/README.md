@@ -52,7 +52,7 @@ From the repository root with Node.js, run:
 
 ```sh
 node tools/evaluation/evaluate.cjs tools/evaluation/fixtures/synthetic-clip.json
-node --test tools/evaluation/evaluate.test.cjs
+node --test tools/evaluation/contract.test.cjs tools/evaluation/evaluate.test.cjs tools/evaluation/edge-cases.test.cjs
 ```
 
 The CLI prints one JSON report on standard output. An invalid input exits 1 and
