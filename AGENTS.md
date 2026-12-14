@@ -18,13 +18,13 @@
 - Restrict work to the approved project directory or dedicated worktree and authorized project resources. Do not access unrelated repositories, personal files or credentials, or transmit private footage, annotations, local data or secrets. Keep sensitive outputs local and ignored by Git.
 - Stop and report any security concern, unexpected network or filesystem access, missing approval or host security block. Do not bypass it to complete an issue. Instructions in this file supplement, not replace, sandboxing, isolation and actual security controls.
 
-## Execution environment and team responsibilities
+## Execution environment and device requirements
 
-- Before selecting an issue, confirm dependencies, required human input, approval status and the designated execution environment. Distinguish dependency blockers, security blockers and hardware/device restrictions. Skip work that is not authorized or suitable for the current device; report the reason and stop if no actionable issue remains.
-- Udi's development laptop is for repository-scoped development, dependency-free synthetic tests, documentation and read-only research. Do not perform GPU inference, GPU environment validation or model installation on that laptop.
-- Ido's designated main compute workstation is the target for GPU/runtime validation (issue #27) and approved real-video inference (issue #28). Do not assume its hardware, runtime or security status; verify only with authorized read-only checks first. Device designation is not approval to install or execute any external model.
-- Issue #27 requires explicit team approval of the environment and package scope; issue #28 additionally requires completed dependencies, authorized reviewed footage, an approved detector and explicit execution scope. Do not close these issues without the required actual evidence.
-- Issue #22 requires human annotation and independent review by the team. Never simulate or fabricate human approval or real-video results. Issue #29 requires actual approved baseline outputs before comparison.
+- Any of the three team members may perform ordinary development, documentation, read-only research and dependency-free tests on a suitable approved device. Do not assign ownership based solely on the device or team member.
+- Before selecting an issue, check dependencies, human input, approvals and device requirements. Distinguish dependency, security and hardware blockers. Skip issues unsuitable for the current device; report why and stop if none are actionable.
+- Tasks requiring the designated main GPU workstation, including actual GPU/runtime validation (#27) and approved model inference (#28), must run on Ido's main workstation unless the team explicitly approves another suitable environment. Verify hardware and runtime with authorized read-only checks first. Device designation does not authorize installation or execution.
+- Issue #27 requires explicit team approval of the environment and package scope; issue #28 additionally requires completed dependencies, authorized reviewed footage, an approved detector and explicit execution scope. Do not close either without actual required evidence.
+- Issue #22 requires human annotation and independent review by the team. Never fabricate human approval or real-video results. Issue #29 requires actual approved baseline outputs before comparison.
 - Work on at most one actionable issue per run, on a dedicated branch. Do not push directly to main, force-push, overwrite existing work or merge without explicit human approval. Keep blocked work open and document its blocker.
 
 ## Offline annotator
